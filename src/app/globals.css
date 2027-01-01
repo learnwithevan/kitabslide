@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-parchment: #fbf9f4;
+  --color-surface: #ffffff;
+  --color-ink: #1c1917;
+  --color-ink-muted: #57534e;
+  --color-border-warm: #e5dfd3;
+  --color-emerald-deep: #14532d;
+  --color-emerald-hover: #166534;
+  --color-emerald-soft: #ecfdf5;
+  --color-brass: #92400e;
+  --color-brass-soft: #fffbeb;
+  --color-danger: #991b1b;
+  --color-danger-soft: #fef2f2;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-amiri), "Noto Naskh Arabic", Arial, serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background-color: var(--color-parchment);
+  color: var(--color-ink);
+  overflow-x: hidden;
+}
+
+/* Interactive cursor & focus affordances */
+a[href],
+button,
+summary,
+select,
+label[for],
+input[type="checkbox"],
+input[type="radio"] {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+}
+
+*:focus-visible {
+  outline: 2px solid #14532d;
+  outline-offset: 2px;
+}
+
+.font-arabic {
+  font-family: var(--font-amiri), "Noto Naskh Arabic", Arial, serif;
+  line-height: 1.95;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
